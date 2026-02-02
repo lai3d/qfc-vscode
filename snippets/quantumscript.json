@@ -1,0 +1,290 @@
+{
+  "Contract": {
+    "prefix": "contract",
+    "body": [
+      "contract ${1:ContractName} {",
+      "\tstorage {",
+      "\t\t${2:// storage variables}",
+      "\t}",
+      "",
+      "\t${3:// functions}",
+      "}"
+    ],
+    "description": "Create a new contract"
+  },
+  "Contract with Constructor": {
+    "prefix": "contractc",
+    "body": [
+      "contract ${1:ContractName} {",
+      "\tstorage {",
+      "\t\towner: address,",
+      "\t\t${2:// other storage variables}",
+      "\t}",
+      "",
+      "\tpub fn new() {",
+      "\t\towner = msg.sender;",
+      "\t}",
+      "",
+      "\t${3:// functions}",
+      "}"
+    ],
+    "description": "Create a contract with constructor"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "pub fn ${1:function_name}(${2:params}) -> ${3:ReturnType} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Create a public function"
+  },
+  "View Function": {
+    "prefix": "fnv",
+    "body": [
+      "pub fn ${1:function_name}(${2:params}) -> ${3:ReturnType} view {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Create a view function (read-only)"
+  },
+  "Payable Function": {
+    "prefix": "fnp",
+    "body": [
+      "pub fn ${1:function_name}(${2:params}) payable {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Create a payable function"
+  },
+  "Parallel Function": {
+    "prefix": "fnpar",
+    "body": [
+      "#[parallel]",
+      "pub fn ${1:function_name}(${2:params}) -> ${3:ReturnType} {",
+      "\t#[reads(${4:state1})]",
+      "\t#[writes(${5:state2})]",
+      "\t${6:// body}",
+      "}"
+    ],
+    "description": "Create a parallel-safe function"
+  },
+  "Storage Variable": {
+    "prefix": "storage",
+    "body": [
+      "storage {",
+      "\t${1:name}: ${2:type},",
+      "}"
+    ],
+    "description": "Define storage variables"
+  },
+  "Event": {
+    "prefix": "event",
+    "body": [
+      "event ${1:EventName} {",
+      "\t${2:field1}: ${3:type1},",
+      "\t${4:field2}: ${5:type2},",
+      "}"
+    ],
+    "description": "Define an event"
+  },
+  "Emit Event": {
+    "prefix": "emit",
+    "body": [
+      "emit ${1:EventName} {",
+      "\t${2:field}: ${3:value},",
+      "};"
+    ],
+    "description": "Emit an event"
+  },
+  "Error": {
+    "prefix": "error",
+    "body": [
+      "error ${1:ErrorName}(${2:message}: string);"
+    ],
+    "description": "Define a custom error"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:StructName} {",
+      "\t${2:field1}: ${3:type1},",
+      "\t${4:field2}: ${5:type2},",
+      "}"
+    ],
+    "description": "Define a struct"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:EnumName} {",
+      "\t${2:Variant1},",
+      "\t${3:Variant2},",
+      "}"
+    ],
+    "description": "Define an enum"
+  },
+  "Resource": {
+    "prefix": "resource",
+    "body": [
+      "resource ${1:ResourceName} has ${2:store, drop} {",
+      "\t${3:field}: ${4:type},",
+      "}"
+    ],
+    "description": "Define a resource type"
+  },
+  "Mapping": {
+    "prefix": "mapping",
+    "body": [
+      "${1:name}: mapping(${2:KeyType} => ${3:ValueType})"
+    ],
+    "description": "Define a mapping"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2:// body}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If-Else Statement": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2:// if body}",
+      "} else {",
+      "\t${3:// else body}",
+      "}"
+    ],
+    "description": "If-else statement"
+  },
+  "Match Statement": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:Pattern1} => ${3:result1},",
+      "\t${4:Pattern2} => ${5:result2},",
+      "\t_ => ${6:default},",
+      "}"
+    ],
+    "description": "Match statement"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:iterator} {",
+      "\t${3:// body}",
+      "}"
+    ],
+    "description": "For loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t${2:// body}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Require": {
+    "prefix": "require",
+    "body": [
+      "require(${1:condition}, \"${2:error message}\");"
+    ],
+    "description": "Require statement"
+  },
+  "Modifier": {
+    "prefix": "modifier",
+    "body": [
+      "modifier ${1:modifier_name}() {",
+      "\trequire(${2:condition}, \"${3:error}\");",
+      "\t_;",
+      "}"
+    ],
+    "description": "Define a modifier"
+  },
+  "Interface": {
+    "prefix": "interface",
+    "body": [
+      "interface ${1:InterfaceName} {",
+      "\tfn ${2:function_name}(${3:params}) -> ${4:ReturnType};",
+      "}"
+    ],
+    "description": "Define an interface"
+  },
+  "ERC20 Contract": {
+    "prefix": "erc20",
+    "body": [
+      "contract ${1:TokenName} {",
+      "\tstorage {",
+      "\t\tname: string,",
+      "\t\tsymbol: string,",
+      "\t\tdecimals: u8,",
+      "\t\ttotal_supply: u256,",
+      "\t\tbalances: mapping(address => u256),",
+      "\t\tallowances: mapping(address => mapping(address => u256)),",
+      "\t}",
+      "",
+      "\tevent Transfer { from: address, to: address, value: u256 }",
+      "\tevent Approval { owner: address, spender: address, value: u256 }",
+      "",
+      "\tpub fn new(name_: string, symbol_: string) {",
+      "\t\tname = name_;",
+      "\t\tsymbol = symbol_;",
+      "\t\tdecimals = 18;",
+      "\t}",
+      "",
+      "\tpub fn balance_of(account: address) -> u256 view {",
+      "\t\treturn balances[account];",
+      "\t}",
+      "",
+      "\tpub fn transfer(to: address, amount: u256) -> bool {",
+      "\t\trequire(balances[msg.sender] >= amount, \"Insufficient balance\");",
+      "\t\tbalances[msg.sender] -= amount;",
+      "\t\tbalances[to] += amount;",
+      "\t\temit Transfer { from: msg.sender, to: to, value: amount };",
+      "\t\treturn true;",
+      "\t}",
+      "",
+      "\tpub fn approve(spender: address, amount: u256) -> bool {",
+      "\t\tallowances[msg.sender][spender] = amount;",
+      "\t\temit Approval { owner: msg.sender, spender: spender, value: amount };",
+      "\t\treturn true;",
+      "\t}",
+      "",
+      "\tpub fn transfer_from(from: address, to: address, amount: u256) -> bool {",
+      "\t\trequire(balances[from] >= amount, \"Insufficient balance\");",
+      "\t\trequire(allowances[from][msg.sender] >= amount, \"Insufficient allowance\");",
+      "\t\tbalances[from] -= amount;",
+      "\t\tbalances[to] += amount;",
+      "\t\tallowances[from][msg.sender] -= amount;",
+      "\t\temit Transfer { from: from, to: to, value: amount };",
+      "\t\treturn true;",
+      "\t}",
+      "}"
+    ],
+    "description": "Create an ERC-20 token contract"
+  },
+  "Spec Block": {
+    "prefix": "spec",
+    "body": [
+      "spec ${1:function_name} {",
+      "\trequires ${2:precondition};",
+      "\tensures ${3:postcondition};",
+      "}"
+    ],
+    "description": "Formal verification spec block"
+  },
+  "Invariant": {
+    "prefix": "invariant",
+    "body": [
+      "invariant ${1:name} {",
+      "\t${2:condition}",
+      "}"
+    ],
+    "description": "Contract invariant"
+  }
+}

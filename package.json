@@ -1,0 +1,132 @@
+{
+  "name": "quantumscript",
+  "displayName": "QuantumScript",
+  "description": "QuantumScript language support for QFC blockchain smart contracts",
+  "version": "0.1.0",
+  "publisher": "qfc-network",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lai3d/qfc-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Formatters"
+  ],
+  "keywords": [
+    "quantumscript",
+    "qfc",
+    "blockchain",
+    "smart contracts",
+    "web3"
+  ],
+  "activationEvents": [
+    "onLanguage:quantumscript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "quantumscript",
+        "aliases": [
+          "QuantumScript",
+          "quantumscript",
+          "qs"
+        ],
+        "extensions": [
+          ".qs",
+          ".qsc"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/qs-light.png",
+          "dark": "./icons/qs-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "quantumscript",
+        "scopeName": "source.quantumscript",
+        "path": "./syntaxes/quantumscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "quantumscript",
+        "path": "./snippets/quantumscript.json"
+      }
+    ],
+    "configuration": {
+      "title": "QuantumScript",
+      "properties": {
+        "quantumscript.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable QuantumScript Language Server"
+        },
+        "quantumscript.lsp.path": {
+          "type": "string",
+          "default": "qsc-lsp",
+          "description": "Path to the QuantumScript Language Server executable"
+        },
+        "quantumscript.format.onSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format QuantumScript files on save"
+        },
+        "quantumscript.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace communication with the language server"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "quantumscript.restartServer",
+        "title": "Restart Language Server",
+        "category": "QuantumScript"
+      },
+      {
+        "command": "quantumscript.format",
+        "title": "Format Document",
+        "category": "QuantumScript"
+      },
+      {
+        "command": "quantumscript.compile",
+        "title": "Compile Contract",
+        "category": "QuantumScript"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}
